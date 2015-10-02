@@ -1,0 +1,4 @@
+
+*.o
+v4l2_decode
+v4l2_encode
