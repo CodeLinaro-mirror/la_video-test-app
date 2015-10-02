@@ -49,8 +49,6 @@ int video_queue_buf_out(struct instance *i, int n, int length);
 
 /* Queue CAPTURE buffer */
 int video_queue_buf_cap(struct instance *i, int n);
-int video_queue_buf_cap_dmabuf(struct instance *i, int index,
-			       struct drm_buffer *b);
 
 /* Control MFC streaming */
 int video_stream(struct instance *i, enum v4l2_buf_type type, int status);
