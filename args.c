@@ -74,7 +74,7 @@ int parse_args(struct instance *i, int argc, char **argv)
 
 	init_to_defaults(i);
 
-	while ((c = getopt(argc, argv, "w:h:c:di:m:f:")) != -1) {
+	while ((c = getopt(argc, argv, "w:h:c:di:m:f:n:")) != -1) {
 		switch (c) {
 		case 'c':
 			i->codec = get_codec(optarg);
@@ -95,8 +95,11 @@ int parse_args(struct instance *i, int argc, char **argv)
 			i->height = atoi(optarg);
 			break;
 		case 'f':
-			i->save_frames = 1;
+			i->save_encoded = 1;
 			i->save_path = optarg;
+			break;
+		case 'n':
+			i->num_frames_to_save = atoi(optarg);
 			break;
 		default:
 			err("Bad argument");

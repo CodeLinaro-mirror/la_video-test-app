@@ -25,6 +25,7 @@
 #include <sys/stat.h>
 #include <sys/types.h>
 #include <unistd.h>
+#include <string.h>
 
 #include "common.h"
 #include "fileops.h"
@@ -56,5 +57,6 @@ void input_close(struct instance *i)
 {
 	munmap(i->in.p, i->in.size);
 	close(i->in.fd);
+	memset(&i->in, 0, sizeof(i->in));
 }
 

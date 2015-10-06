@@ -34,10 +34,10 @@ INCLUDES = -I$(KERNELHEADERS) -I/usr/include/drm
 
 SOURCES = main.c fileops.c args.c video.c
 OBJECTS := $(SOURCES:.c=.o)
-EXEC = v4l2_decode
+EXEC = v4l2_encode
 CFLAGS = -Wall -g -std=gnu99
 #-Os
-LIBS = -lpthread -ldrm_freedreno -lm
+LIBS = -lpthread -lm
 LIBPATH = -L/usr/lib/aarch64-linux-gnu
 LDFLAGS = -o $(EXEC) $(LIBPATH) $(LIBS)
 
@@ -47,7 +47,7 @@ all: $(EXEC)
 	$(CC) -c $(CFLAGS) $(INCLUDES) $<
 
 $(EXEC): $(OBJECTS)
-	$(CC) -o v4l2_decode $(OBJECTS) -lpthread -ldrm -ldrm_freedreno
+	$(CC) -o v4l2_encode $(OBJECTS) -lpthread
 
 clean:
 	rm -f *.o $(EXEC)
