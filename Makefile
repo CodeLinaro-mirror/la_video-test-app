@@ -32,7 +32,7 @@ INCLUDES = -I$(KERNELHEADERS) -I/usr/include/drm
 
 #-I$(TARGETROOT)/usr/include/linux
 
-SOURCES = main.c fileops.c args.c video.c
+SOURCES = main.c fileops.c args.c video.c gentest.c
 OBJECTS := $(SOURCES:.c=.o)
 EXEC = v4l2_encode
 CFLAGS = -Wall -g -std=gnu99
