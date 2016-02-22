@@ -161,8 +161,8 @@ struct instance {
 
 	/* Control */
 	int error;   /* The error flag */
-	int finish;  /* Flag set when decoding has been completed and all
-			threads finish */
+	unsigned int finish; /* Flag set when decoding has been completed
+				and all threads finish */
 };
 
 #endif /* INCLUDE_COMMON_H */

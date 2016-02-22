@@ -222,7 +222,8 @@ void *main_thread_func(void *args)
 	struct video *vid = &i->video;
 	struct pollfd pfd;
 	short revents;
-	int ret, n, finished;
+	unsigned int n, finished;
+	int ret;
 
 	pfd.fd = vid->fd;
 	pfd.events = POLLIN | POLLRDNORM | POLLOUT | POLLWRNORM |
