@@ -24,6 +24,7 @@
 #ifndef INCLUDE_COMMON_H
 #define INCLUDE_COMMON_H
 
+#include <stdbool.h>
 #include <stdio.h>
 #include <stdint.h>
 #include <semaphore.h>
@@ -142,6 +143,8 @@ struct instance {
 	unsigned int save_encoded;
 	char *save_path;
 	unsigned long num_frames_to_save;
+	bool disable_gentest;
+	bool verbose;
 
 	int use_dmabuf;
 
@@ -158,6 +161,8 @@ struct instance {
 	char *codec_name;
 
 	pthread_mutex_t lock;
+	pthread_condattr_t attr;
+	pthread_cond_t cond;
 
 	/* Control */
 	int error;   /* The error flag */

@@ -21,6 +21,7 @@
  *
  */
 
+#include <stdbool.h>
 #include <stdio.h>
 #include <string.h>
 #include <unistd.h>
@@ -40,7 +41,8 @@ void print_usage(char *name)
 	printf("\t-w video width\n");
 	printf("\t-h video height\n");
 	printf("\t-f save encoded frames on disk\n");
-
+	printf("\t-g disable test pattern generator\n");
+	printf("\t-v verbose mode\n");
 	printf("\n");
 }
 
@@ -75,7 +77,7 @@ int parse_args(struct instance *i, int argc, char **argv)
 
 	init_to_defaults(i);
 
-	while ((c = getopt(argc, argv, "w:h:c:d:m:fn:")) != -1) {
+	while ((c = getopt(argc, argv, "w:h:c:d:m:f:n:gv")) != -1) {
 		switch (c) {
 		case 'c':
 			i->codec = get_codec(optarg);
@@ -99,6 +101,12 @@ int parse_args(struct instance *i, int argc, char **argv)
 			break;
 		case 'n':
 			i->num_frames_to_save = atoi(optarg);
+			break;
+		case 'g':
+			i->disable_gentest = true;
+			break;
+		case 'v':
+			i->verbose = true;
 			break;
 		default:
 			err("Bad argument");
