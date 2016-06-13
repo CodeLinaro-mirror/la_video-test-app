@@ -47,7 +47,7 @@ all: $(EXEC)
 	$(CC) -c $(CFLAGS) $(INCLUDES) $<
 
 $(EXEC): $(OBJECTS)
-	$(CC) -o v4l2_encode $(OBJECTS) -lpthread
+	$(CC) -o $(EXEC) $(OBJECTS) -lpthread
 
 clean:
 	rm -f *.o $(EXEC)

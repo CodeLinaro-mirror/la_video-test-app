@@ -21,7 +21,6 @@
  */
 
 #include <linux/videodev2.h>
-#include "msm-v4l2-controls.h"
 #include <fcntl.h>
 #include <string.h>
 #include <sys/mman.h>
@@ -36,6 +35,8 @@
 
 /* mem2mem encoder/decoder */
 #define V4L2_BUF_FLAG_LAST			0x00100000
+
+#define V4L2_QCOM_BUF_FLAG_EOS			0x1000000
 
 static char *dbg_type[2] = {"OUTPUT", "CAPTURE"};
 static char *dbg_status[2] = {"ON", "OFF"};
