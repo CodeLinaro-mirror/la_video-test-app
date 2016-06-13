@@ -156,6 +156,9 @@ struct instance {
 	/* video decoder related parameters */
 	struct video	video;
 
+	unsigned int bitrate;
+	unsigned int framerate;
+
 	/* Codec to be used for encoding */
 	unsigned long codec;
 	char *codec_name;
