@@ -43,8 +43,6 @@ int video_setup_output(struct instance *i, unsigned long codec,
  * structure. */
 int video_setup_capture(struct instance *i, unsigned int count, unsigned int w,
 			unsigned int h);
-int video_setup_capture_dmabuf(struct instance *i, unsigned int count,
-			       unsigned int w, unsigned int h);
 
 /* Queue OUTPUT buffer */
 int video_queue_buf_out(struct instance *i, unsigned int n,
@@ -65,10 +63,6 @@ int video_dequeue_output(struct instance *i, unsigned int *n);
 int video_dequeue_capture(struct instance *i, unsigned int *n,
 			  unsigned int *finished,
 			  unsigned int *bytesused);
-int video_dequeue_capture_dmabuf(struct instance *i, unsigned int *n,
-				 unsigned int *finished,
-				 unsigned int *bytesused);
-
 int video_set_control(struct instance *i);
 
 int video_stop(struct instance *i);
