@@ -152,8 +152,6 @@ struct instance {
 	bool disable_gentest;
 	bool verbose;
 
-	int use_dmabuf;
-
 	/* Input file related parameters */
 	struct input	in;
 
