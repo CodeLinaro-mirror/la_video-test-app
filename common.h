@@ -128,6 +128,7 @@ struct video {
 	uint8_t *out_buf_addr[MAX_OUT_BUF];
 	int out_buf_flag[MAX_OUT_BUF];
 	int request_fd_out[MAX_OUT_BUF];
+	int request_fd_cap[MAX_CAP_BUF];
 
 	/* Capture queue related */
 	unsigned int cap_w;

@@ -67,6 +67,7 @@ int video_set_control(struct instance *i);
 int set_extra_control(int video_fd, int request_fd, unsigned int id,
 		       void *data, unsigned int size);
 int video_setup_extra_control_out(struct instance *i, unsigned int index);
+int video_setup_extra_control_cap(struct instance *i, unsigned int index);
 
 int video_stop(struct instance *i);
 
