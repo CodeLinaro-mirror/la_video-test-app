@@ -64,6 +64,9 @@ int video_dequeue_capture(struct instance *i, unsigned int *n,
 			  unsigned int *finished, unsigned int *bytesused,
 			  unsigned int *data_offset, unsigned int *buf_flags);
 int video_set_control(struct instance *i);
+int set_extra_control(int video_fd, int request_fd, unsigned int id,
+		       void *data, unsigned int size);
+int video_setup_extra_control_out(struct instance *i, unsigned int index);
 
 int video_stop(struct instance *i);
 
